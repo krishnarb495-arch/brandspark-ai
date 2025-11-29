@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BrandSpark AI – Smart Business Name Generator</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0d0d1a;
+    color: white;
+    text-align: center;
+  }
+  header {
+    padding: 40px 20px;
+  }
+  h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+    background: linear-gradient(45deg,#6a5af9,#15d1e9);
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  p {
+    max-width: 500px;
+    margin: auto;
+    opacity: 0.8;
+  }
+  .box {
+    margin-top: 40px;
+    background: #111123;
+    padding: 30px;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 12px;
+    display: inline-block;
+    box-shadow: 0 0 25px rgba(0,255,255,0.2);
+  }
+  input {
+    width: 90%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    outline: none;
+    font-size: 16px;
+  }
+  button {
+    padding: 12px 30px;
+    border: none;
+    background: #15d1e9;
+    color: black;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  button:hover {
+    background: #11b5c9;
+  }
+  .result {
+    margin-top: 25px;
+    font-size: 18px;
+    line-height: 30px;
+  }
+  footer {
+    margin-top: 40px;
+    opacity: 0.5;
+    font-size: 14px;
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>BrandSpark AI</h1>
+  <p>Create unique, brandable startup names instantly using AI.</p>
+</header>
+
+<div class="box">
+  <input type="text" id="keyword" placeholder="Enter your niche (e.g. fitness, tech, finance)">
+  <button onclick="generateName()">Generate Names</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<footer>© 2025 BrandSpark AI</footer>
+
+<script>
+function generateName() {
+  let word = document.getElementById("keyword").value.trim();
+  if (word === "") {
+    alert("Please enter a niche keyword!");
+    return;
+  }
+
+  const prefixes = ["Spark", "Nova", "Flex", "Prime", "Meta", "Glow", "Peak", "Shift", "Craft", "Quantum"];
+  const suffixes = ["ly", "ify", "ster", "scape", "verse", "loop", "spot", "labs", "works", "hub"];
+
+  let names = "";
+  for (let i = 0; i < 8; i++) {
+    const pre = prefixes[Math.floor(Math.random() * prefixes.length)];
+    const suf = suffixes[Math.floor(Math.random() * suffixes.length)];
+    names += `<div>🔥 ${pre}${word.charAt(0).toUpperCase() + word.slice(1)}${suf}</div>`;
+  }
+
+  document.getElementById("result").innerHTML = names;
+}
+</script>
+</body>
+</html>
